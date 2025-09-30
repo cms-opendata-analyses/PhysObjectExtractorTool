@@ -395,12 +395,12 @@ JetAnalyzer::analyze(const edm::Event& iEvent, const edm::EventSetup& iSetup)
       if( fabs(itjet->eta()) < 5) jecUnc_->setJetEta( itjet->eta() );
       else jecUnc_->setJetEta( 4.99 );
       jecUnc_->setJetPt( itjet->pt() );
-      corrUp = (1 + fabs(jecUnc_->getUncertainty(1)));
+      corrUp = corr * (1 + fabs(jecUnc_->getUncertainty(1)));
 
       if( fabs(itjet->eta()) < 5) jecUnc_->setJetEta( itjet->eta() );
       else jecUnc_->setJetEta( 4.99 );
       jecUnc_->setJetPt( itjet->pt() );
-      corrDown = (1 - fabs(jecUnc_->getUncertainty(-1)));
+      corrDown = corr * (1 - fabs(jecUnc_->getUncertainty(-1)));
          
       ptscale = 1;
       ptscale_down = 1;
